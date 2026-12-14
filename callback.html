@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tesla 인증 완료</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; padding: 24px; max-width: 480px; margin: 0 auto; text-align: center; }
+    .box { background: #f4f4f5; padding: 16px; border-radius: 12px; word-break: break-all; font-family: monospace; font-size: 14px; margin: 16px 0; }
+    button { background: #111; color: #fff; border: 0; border-radius: 10px; padding: 14px 20px; font-size: 16px; font-weight: 600; width: 100%; cursor: pointer; }
+    .ok { color: #16a34a; margin-top: 10px; font-size: 14px; display: none; }
+  </style>
+</head>
+<body>
+  <h2>테슬라 인증 코드</h2>
+  <p>아래 코드를 복사해서 그롹에게 보내 주세요.</p>
+  <div id="code" class="box">코드를 불러오는 중...</div>
+  <button id="copy">코드 복사하기</button>
+  <div id="msg" class="ok">복사됐어요! 이제 그롹 채팅창에 붙여넣기 해 주세요.</div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const el = document.getElementById('code');
+    if (code) {
+      el.textContent = code;
+    } else {
+      el.textContent = '코드를 찾을 수 없어요. 주소창 전체를 복사해 주세요.';
+    }
+    document.getElementById('copy').onclick = async () => {
+      const text = code || window.location.href;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById('msg').style.display = 'block';
+      } catch (e) {
+        alert('위 상자 안의 코드를 길게 눌러 복사해 주세요.');
+      }
+    };
+  </script>
+</body>
+</html>
